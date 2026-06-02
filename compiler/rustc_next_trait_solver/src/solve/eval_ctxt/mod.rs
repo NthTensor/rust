@@ -1478,7 +1478,7 @@ where
                 self.instantiate_normalizes_to_term(goal, evaluated.into());
                 self.evaluate_added_goals_and_make_canonical_response(Certainty::Yes)
             }
-            None if self.cx().features().generic_const_args() => {
+            None if self.cx().features().const_item_generic_const_args() => {
                 // HACK(khyperia): calling `resolve_vars_if_possible` here shouldn't be necessary,
                 // `try_evaluate_const` calls `resolve_vars_if_possible` already. However, we want
                 // to check `has_non_region_infer` against the type with vars resolved (i.e. check

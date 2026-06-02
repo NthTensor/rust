@@ -408,7 +408,7 @@ impl<'tcx> ForbidParamUsesFolder<'tcx> {
                 "generic `Self` types are currently not permitted in anonymous constants"
             }
             ForbidParamContext::ConstArgument => {
-                if self.tcx.features().generic_const_args() {
+                if self.tcx.features().const_item_generic_const_args() {
                     "generic parameters in const blocks are only allowed as the direct value of a `type const`"
                 } else {
                     "generic parameters may not be used in const operations"
@@ -433,7 +433,7 @@ impl<'tcx> ForbidParamUsesFolder<'tcx> {
         if matches!(self.context, ForbidParamContext::ConstArgument)
             && self.tcx.features().min_generic_const_args()
         {
-            if !self.tcx.features().generic_const_args() {
+            if !self.tcx.features().const_item_generic_const_args() {
                 diag.help("add `#![feature(generic_const_args)]` to allow generic expressions as the RHS of const items");
             } else {
                 diag.help("consider factoring the expression into a `type const` item and use it as the const argument instead");
@@ -2922,7 +2922,7 @@ impl<'tcx> dyn HirTyLowerer<'tcx> + '_ {
             == DefKind::AssocConst { is_type_const: false }
             && tcx.def_kind(tcx.parent(def_id)) == DefKind::Impl { of_trait: false };
         if tcx.is_type_const(def_id)
-            || tcx.features().generic_const_args() && !is_inherent_assoc_const
+            || tcx.features().const_item_generic_const_args() && !is_inherent_assoc_const
         {
             Ok(())
         } else {
