@@ -750,7 +750,7 @@ fn check_features_requiring_new_solver(sess: &Session, features: &Features) {
 
     // Require the new solver with GCA, because the old solver can't implement GCA correctly as it
     // does not support normalization obligations for free and inherent consts.
-    if let Some(gca_span) = features
+    if let Some(const_item_gca_span) = features
         .enabled_lang_features()
         .iter()
         .find(|feat| feat.gate_name == sym::const_item_generic_const_args)
@@ -758,7 +758,7 @@ fn check_features_requiring_new_solver(sess: &Session, features: &Features) {
     {
         #[allow(rustc::symbol_intern_string_literal)]
         sess.dcx().emit_err(errors::MissingDependentFeatures {
-            parent_span: gca_span,
+            parent_span: const_item_gca_span,
             parent: sym::const_item_generic_const_args,
             missing: String::from("-Znext-solver=globally"),
         });
