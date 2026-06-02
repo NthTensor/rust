@@ -3,7 +3,7 @@
 //@ compile-flags: -Znext-solver
 
 #![feature(min_generic_const_args)]
-#![feature(generic_const_args)]
+#![feature(const_item_generic_const_args)]
 #![feature(inherent_associated_types)]
 #![expect(incomplete_features)]
 

@@ -1,7 +1,7 @@
 //@ compile-flags: -Znext-solver
 #![feature(generic_const_items)]
 #![feature(min_generic_const_args)]
-#![feature(generic_const_args)]
+#![feature(const_item_generic_const_args)]
 #![expect(incomplete_features)]
 
 // Anon consts must be the root of the RHS to be GCA.

@@ -6,7 +6,7 @@
 
 #![feature(generic_const_items)]
 #![feature(min_generic_const_args)]
-#![feature(generic_const_args)]
+#![feature(const_item_generic_const_args)]
 //[old]~^ ERROR next-solver
 #![expect(incomplete_features)]
 

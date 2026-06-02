@@ -434,7 +434,7 @@ impl<'tcx> ForbidParamUsesFolder<'tcx> {
             && self.tcx.features().min_generic_const_args()
         {
             if !self.tcx.features().const_item_generic_const_args() {
-                diag.help("add `#![feature(generic_const_args)]` to allow generic expressions as the RHS of const items");
+                diag.help("add `#![feature(const_item_generic_const_args)]` to allow generic expressions as the RHS of const items");
             } else {
                 diag.help("consider factoring the expression into a `type const` item and use it as the const argument instead");
             }

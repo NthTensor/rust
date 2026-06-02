@@ -2,7 +2,7 @@
 //@ compile-flags: -Znext-solver
 
 #![feature(min_generic_const_args)]
-#![feature(generic_const_args)]
+#![feature(const_item_generic_const_args)]
 #![feature(generic_const_items)]
 #![expect(incomplete_features)]
 
