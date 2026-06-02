@@ -308,7 +308,7 @@ enum ResolutionError<'ra> {
     ///
     /// This error is only emitted when using `min_const_generics`.
     ParamInNonTrivialAnonConst {
-        is_gca: bool,
+        is_const_item_gca: bool,
         name: Symbol,
         param_kind: ParamKindInNonTrivialAnonConst,
     },

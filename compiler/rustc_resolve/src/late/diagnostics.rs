@@ -3942,8 +3942,8 @@ impl<'ast, 'ra, 'tcx> LateResolutionVisitor<'_, 'ast, 'ra, 'tcx> {
                         name: lifetime_ref.ident.name,
                         param_kind: errors::ParamKindInNonTrivialAnonConst::Lifetime,
                         help: self.r.tcx.sess.is_nightly_build(),
-                        is_gca: self.r.tcx.features().const_item_generic_const_args(),
-                        help_gca: self.r.tcx.features().const_item_generic_const_args(),
+                        is_const_item_gca: self.r.tcx.features().const_item_generic_const_args(),
+                        help_const_item_gca: self.r.tcx.features().const_item_generic_const_args(),
                     })
                     .emit()
             }

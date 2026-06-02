@@ -388,7 +388,7 @@ pub(crate) struct SelfInConstGenericTy {
 
 #[derive(Diagnostic)]
 #[diag(
-    "{$is_gca ->
+    "{$is_const_item_gca ->
     [true] generic parameters in const blocks are only allowed as the direct value of a `type const`
     *[false] generic parameters may not be used in const operations
 }"
@@ -400,13 +400,13 @@ pub(crate) struct ParamInNonTrivialAnonConst {
     pub(crate) name: Symbol,
     #[subdiagnostic]
     pub(crate) param_kind: ParamKindInNonTrivialAnonConst,
-    #[help("add `#![feature(generic_const_exprs)]` to allow generic const expressions")]
+    #[help("add `#![feature(const_item_generic_const_exprs)]` to allow generic const expressions")]
     pub(crate) help: bool,
-    pub(crate) is_gca: bool,
+    pub(crate) is_const_item_gca: bool,
     #[help(
         "consider factoring the expression into a `type const` item and use it as the const argument instead"
     )]
-    pub(crate) help_gca: bool,
+    pub(crate) help_const_item_gca: bool,
 }
 
 #[derive(Debug)]
